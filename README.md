@@ -1,8 +1,9 @@
 <p align="center">
-  <img src="assets/catalyst-simbolo.svg" width="120" alt="Símbolo do Catalyst Method">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/catalyst-logo-escuro.png">
+    <img src="assets/catalyst-logo-claro.png" width="440" alt="Catalyst Method">
+  </picture>
 </p>
-
-<h1 align="center">Catalyst Method</h1>
 
 <p align="center">
   Desenvolvimento de software assistido por agentes de IA, com velocidade e governança.<br>
@@ -43,7 +44,7 @@ qualquer agente (Claude Code, Codex, Cursor, GitHub Copilot, Devin, Grok CLI e o
 CATALYST.md                        a metodologia
 docs/catalyst/letramento.md        guia para iniciantes
 docs/catalyst/compatibilidade.md   quais agentes leem AGENTS.md e skills
-assets/                            logo e símbolo
+assets/                            logo (claro e escuro) e símbolo
 ```
 
 ## Contribuindo
