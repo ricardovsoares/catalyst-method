@@ -6,6 +6,11 @@
 </p>
 
 <p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25498374"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25498374.svg" alt="DOI 10.5281/zenodo.25498374"></a>
+  <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br"><img src="https://img.shields.io/badge/licen%C3%A7a-CC%20BY%204.0-lightgrey.svg" alt="Licença CC BY 4.0"></a>
+</p>
+
+<p align="center">
   Desenvolvimento de software assistido por agentes de IA, com velocidade e governança.<br>
   Para quem está começando com agentes e para times que querem adotá-los com segurança.
 </p>
@@ -59,7 +64,7 @@ Use o botão **"Cite this repository"** do GitHub (gerado a partir do arquivo
 `CITATION.cff`) ou:
 
 > Soares, Ricardo Vieira. *Catalyst Method: desenvolvimento assistido por IA com
-> governança*. Versão 0.3, 2026.
+> governança*. Versão 0.3, 2026. DOI: [10.5281/zenodo.25498374](https://doi.org/10.5281/zenodo.25498374).
 
 ## Licença
 
