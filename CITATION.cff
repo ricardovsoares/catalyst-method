@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Se você usar ou adaptar o Catalyst Method, cite-o assim."
+title: "Catalyst Method: desenvolvimento assistido por IA com governança"
+type: software
+authors:
+  - family-names: "Soares"
+    given-names: "Ricardo Vieira"
+version: "0.3"
+date-released: "2026-12-21"
+license: CC-BY-4.0
