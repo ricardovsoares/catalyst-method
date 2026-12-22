@@ -41,6 +41,7 @@ qualquer agente (Claude Code, Codex, Cursor, GitHub Copilot, Devin, Grok CLI e o
 |---|---|
 | Nunca trabalhou com agentes de IA | [Guia de letramento](docs/catalyst/letramento.md), começando pela Parte A e pelo projeto de treino (C0) |
 | Quer entender a metodologia completa | [CATALYST.md](CATALYST.md) |
+| Usa outra linguagem que não Python | [Harness por ecossistema](docs/catalyst/ecossistemas.md) |
 | Vai configurar um agente específico | [CATALYST.md, seção 13](CATALYST.md#13-adaptadores-por-agente) e a [tabela de compatibilidade](docs/catalyst/compatibilidade.md) |
 
 ## Estrutura deste repositório
@@ -49,6 +50,8 @@ qualquer agente (Claude Code, Codex, Cursor, GitHub Copilot, Devin, Grok CLI e o
 CATALYST.md                        a metodologia
 docs/catalyst/letramento.md        guia para iniciantes
 docs/catalyst/compatibilidade.md   quais agentes leem AGENTS.md e skills
+docs/catalyst/ecossistemas.md      ferramentas do harness por linguagem
+docs/catalyst/adaptador-devin.md   exemplo de adaptador (Devin CLI)
 assets/                            logo (claro e escuro) e símbolo
 ```
 
