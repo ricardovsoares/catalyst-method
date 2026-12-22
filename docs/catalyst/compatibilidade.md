@@ -1,11 +1,11 @@
 # Compatibilidade entre ferramentas — Catalyst Method
 
-> Verificada em 2026-12. Ferramentas mudam rápido: confirme na documentação oficial ao adotar
+> Verificada em 2026-12 (linha do Devin CLI em 2026-12-22). Ferramentas mudam rápido: confirme na documentação oficial ao adotar
 > e atualize a data a cada revisão (regra de manutenção da seção 13.2 do CATALYST.md).
 
 | Ferramenta | Lê AGENTS.md | Lê `.agents/skills/` |
 |---|---|---|
-| Devin CLI | Sim | Sim |
+| Devin CLI | Sim (também lê CLAUDE.md como regra) | Sim; aceita `model` e `triggers` no SKILL.md; também lê `.devin/skills`, `.claude/skills`, `.github/skills` e `.codex/skills` |
 | Codex | Sim | Sim |
 | GitHub Copilot / VS Code | Sim | Sim |
 | Cursor | Sim | Sim |
