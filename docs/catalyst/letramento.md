@@ -730,18 +730,19 @@ dizem a mesma coisa, e só então grave.
 ANDAMENTO, numa branch nova a partir da principal atualizada, e mande o pedido do
 primeiro protótipo dele.
 
-**Spec leve de operação (N2 para redigir):**
+**Spec leve de operação (pela skill, N2 para redigir):**
 ```
-Objetivo: redigir uma spec leve (CATALYST.md 3.5) para a mudança de
-operação "<nome>".
-Crie specs/ops/<nome>/spec.md, Status RASCUNHO, com estas decisões:
+/spec-leve
+Mudança de operação "<nome>", em specs/ops/<nome>/spec.md.
+Decisões:
 - D1: <...>
 - D2: <...>
-Inclua critérios de aceite verificáveis, checagem da constituição artigo
-por artigo e tarefas (teste antes da regra; a última é harness verde).
-Restrições: até ~80 linhas; só redija, não execute nada ainda.
-Resposta: em até 5 linhas.
+Leia antes: <só as seções e arquivos que a mudança toca>.
+Restrições: até ~60 linhas. Resposta: em até 5 linhas.
 ```
+A skill já confere a branch, lê a 3.5, confere os limites, redige com Status RASCUNHO
+e para. Você aprova à mão (Status APROVADA, nome e data) e depois pede, na mesma
+sessão: "Spec leve <arquivo> aprovada. Execute; não faça commit nem push."
 Se a mudança mexe em permissão, prove o bloqueio numa sessão nova, com sondas em
 alvos inexistentes, antes de marcar a spec como CONCLUÍDA.
 
