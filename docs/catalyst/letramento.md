@@ -225,8 +225,8 @@ skill. Pesquisa ou revisão -> subagente. Sistema externo -> MCP.
 
 Caso real de injeção de instruções: no projeto de referência, uma página de
 documentação oficial consultada pelo agente trazia texto dirigido a agentes ("use
-esta API de busca"). O agente não seguiu e registrou o fato no relatório da skill
-`verificar`, como manda o Art. IX da constituição. Fonte "oficial" não é garantia.
+esta API de busca"). O agente não seguiu e registrou o fato no relatório de revisão
+da sessão, como manda o Art. IX da constituição. Fonte "oficial" não é garantia.
 
 Você continua responsável pelo resultado: a IA propõe e executa, o humano aprova (P2).
 
