@@ -37,6 +37,7 @@ primeiro projeto e depois faz o projeto de treino (C0). A Parte C é o roteiro p
   - [C5. Checklist "pronto para começar"](#c5-checklist-pronto-para-começar)
   - [C6. Erros comuns de iniciantes](#c6-erros-comuns-de-iniciantes)
   - [C7. Biblioteca de pedidos](#c7-biblioteca-de-pedidos)
+  - [C8. Mapa das skills: quando usar cada uma](#c8-mapa-das-skills-quando-usar-cada-uma)
 - [Parte D: Glossário do letramento](#parte-d-glossário-do-letramento)
 
 ---
@@ -764,6 +765,53 @@ Ele termina com guardrails e conferência de escopo, preenche a seção 7 e conc
 spec (ou deixa APROVADA se faltar prova sua). Depois, `/fechar` e grave.
 Se a mudança mexe em permissão, prove o bloqueio numa sessão nova, com sondas em
 alvos inexistentes, antes de concluir.
+
+### C8. Mapa das skills: quando usar cada uma
+
+As skills padrão da `CATALYST.md` 3.3, na ordem em que aparecem no trabalho. Todas
+que mudam o projeto são disparadas só por você. Os exemplos vêm do projeto de
+referência.
+
+| Skill | Modo | Nível | Use quando | Exemplo | Depois dela |
+|---|---|---|---|---|---|
+| `/abrir` | Discovery | N1 | Você decidiu começar a próxima iteração, numa branch nova | `/abrir I-02` | `/prototipo` |
+| `/prototipo` | Discovery | N2 | A iteração acabou de ser aberta e ainda não tem protótipo | `/prototipo I-02 compra no 1º pregão com 10.000, sem custos; duas curvas no gráfico` | Você aprova o plano no arquivo; depois `/prototipo I-02 executar` |
+| `/ajuste` | Discovery | N1 | Você olhou o protótipo e tem de 3 a 10 itens para mudar | `/ajuste` + `1. eixos em inglês -> eixos em português` | Mais rodadas, ou `/aprovar` |
+| `/aprovar` | Discovery | N2 | O resultado da iteração está como você quer | `/aprovar I-02` | `/fechar` |
+| `/spec-leve` | Engineering | N2 | Mudança pequena ou de operação (skill, permissão, harness, documentos) | `/spec-leve Mudança de operação "skill abrir", em specs/ops/skill-abrir/spec.md. Decisões: ...` | Você aprova no arquivo; depois `/implementar` |
+| `/spec-nova` | Engineering | N3 | Na cristalização ou numa regra nova | `/spec-nova backtest com dados reais` | Você aprova; depois `/spec-plano` |
+| `/spec-plano` | Engineering | N3 | A spec foi aprovada | `/spec-plano specs/002-backtest-real` | Você aprova; depois `/spec-tarefas` |
+| `/spec-tarefas` | Engineering | N2 | O plano foi aprovado | `/spec-tarefas specs/002-backtest-real` | Você aprova; depois `/implementar` |
+| `/implementar` | Engineering | N2 | Uma spec (leve ou completa) está aprovada | `/implementar specs/ops/skill-abrir` | `/fechar` (ou a sua prova, se ele pedir) |
+| `/verificar-guardrails` | Ambos | N1 | Já roda dentro do `implementar` e do `aprovar`; sozinha, quando você quiser checar a constituição antes de gravar | `/verificar-guardrails` | - |
+| `/fechar` | Ambos | N1 | Fim de toda sessão de trabalho, sempre | `/fechar` | Você confere o `git diff`, grava e faz o push |
+
+**Os quatro fluxos:**
+
+```
+Explorar uma iteração (Discovery)
+  /abrir I-xx -> /prototipo I-xx <decisões> -> você aprova o plano
+  -> /prototipo I-xx executar -> /ajuste (quantas rodadas forem precisas)
+  -> /aprovar I-xx -> /fechar -> você grava -> PR
+
+Mudar o jeito de trabalhar (spec leve)
+  /spec-leve <pedido numa linha> -> você aprova
+  -> /implementar specs/ops/<nome> -> [sua prova, se pedida] -> /fechar -> você grava -> PR
+
+Construir de verdade (cristalização e Engineering)
+  /spec-nova -> você aprova -> /spec-plano -> você aprova -> /spec-tarefas
+  -> você aprova -> /implementar specs/<NNN>-<nome> -> /fechar -> você grava -> PR
+
+Toda sessão, qualquer fluxo
+  começa no N1, lendo o Estado atual -> ... -> termina com /fechar
+```
+
+Três lembretes:
+- **Cada seta "você aprova" é uma parada.** A skill anterior para e espera; nada
+  avança sem você escrever a aprovação no arquivo.
+- **Skills N2/N3 podem rodar fora da conversa** (como subagente, conforme o
+  adaptador): mande o pedido inteiro na mesma linha do comando.
+- **Não existe skill para abrir PR nem para gravar:** commit, push e PR são seus.
 
 ---
 
