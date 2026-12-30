@@ -320,7 +320,7 @@ meu-projeto/
 | `plan.md` | COMO, alternativas e riscos | Pessoas e agente | Ao planejar e implementar | Agente redige, humano aprova |
 | `tasks.md` | Sequência T001, T002... | Agente | Ao implementar | Agente; humano aprova |
 | Spec leve (`leve-<nome>.md` ou `specs/ops/<nome>/spec.md`) | Spec, plano e tarefas de uma mudança pequena ou de operação, num único arquivo (`CATALYST.md` 3.5) | Pessoas e agente | Ao redigir e ao executar a mudança | Agente redige e executa; humano aprova |
-| `discovery.md` | V-xx, Estado atual e Log de rodadas | Agente (seção Estado atual no início) | Início da sessão e em cada rodada | `ajuste` (1 linha), `aprovar`, `fechar` |
+| `discovery.md` | I-xx, Estado atual e Log de rodadas | Agente (seção Estado atual no início) | Início da sessão e em cada rodada | `ajuste` (1 linha), `aprovar`, `fechar` |
 | `SKILL.md` | Procedimento padrão | Agente | Quando invocado | Humano ou agente, com revisão |
 | Configuração do agente (ex.: permissões, importações) | allow / ask / deny; o que importar de outras ferramentas | Ferramenta | Início da sessão | Humano |
 | Configuração de hooks | Liga scripts a eventos | Ferramenta | Início da sessão | Humano |
@@ -441,13 +441,13 @@ projeto (`CATALYST.md` 3.5). Depois que o C2 fecha, mudança de operação usa s
    projeto também entram em toda sessão.
 7. **Escolha o primeiro modo**: ideia ainda visual ou nebulosa -> Discovery
    (protótipo e rodadas); regra clara ou envolve dados -> Engineering (`spec-nova`).
-   A maioria dos projetos começa com um Discovery curto (1 a 3 V-xx) e cristaliza cedo.
+   A maioria dos projetos começa com um Discovery curto (1 a 3 I-xx) e cristaliza cedo.
    Por isso o primeiro artefato de trabalho costuma ser o `discovery.md`, não uma
    spec: a spec formal nasce na cristalização.
 8. **Estrutura do primeiro trabalho**: `specs/001-<nome>/discovery.md` (modelo em C3)
    ou `spec.md` via `spec-nova`.
 9. **Encerre o dia com `fechar`, e só depois grave:** `fechar` -> `git diff` ->
-   commit -> push. Se aprovou um V-xx, a ordem é `aprovar` -> `fechar` -> commit.
+   commit -> push. Se aprovou um I-xx, a ordem é `aprovar` -> `fechar` -> commit.
    Commits no meio da sessão servem de ponto de salvamento; o último vem sempre
    depois do `fechar` (`CATALYST.md` 3.3).
 
@@ -458,7 +458,7 @@ sessão (o agente propõe tudo de uma vez e você revisa no fim):
 Leia AGENTS.md e CONSTITUICAO.md.
 Objetivo do projeto: <3 frases do C1>.
 Proponha, em até 20 linhas e sem criar arquivos:
-1) a estrutura de pastas; 2) o harness mínimo; 3) o primeiro V-xx de Discovery
+1) a estrutura de pastas; 2) o harness mínimo; 3) o primeiro I-xx de Discovery
 ou a primeira spec, com justificativa. Aguarde meu "ok".
 ```
 
@@ -530,19 +530,19 @@ Exceção: <quando é aprovada por quem, ou "nenhuma">.
 
 ## Estado atual (<= 15 linhas; atualizado pela skill fechar)
 - Última sessão: <data> - <resumo>
-- Em andamento: V-xx <tema> (ou nenhum)
+- Em andamento: I-xx <tema> (ou nenhum)
 - Pendências: <lista curta>
 - Próximo passo: <1 linha>
 
-## Decisões V-xx
+## Iterações (I-xx)
 <!-- Status: PROPOSTO -> EM ANDAMENTO (escopo aceito) -> APROVADO (skill aprovar)
      ou DESCARTADO. Um EM ANDAMENTO por vez. Tema sem artigos da constituição.
      Testes começa vazia. -->
-| V-xx | Tema | Status | Testes |
+| I-xx | Tema | Status | Testes |
 |---|---|---|---|
 
 ## Log de rodadas (append-only)
-| Data | Rodada | V-xx | Mudança (1 linha) | Arquivos |
+| Data | Rodada | I-xx | Mudança (1 linha) | Arquivos |
 |---|---|---|---|---|
 ```
 
@@ -556,10 +556,10 @@ description: Aplica uma rodada de feedback de Discovery (itens "atual -> esperad
   uma rodada de ajustes de tela.
 ---
 Entrada: um item por linha, `atual -> esperado`.
-Antes de editar, leia o discovery.md: o V-xx da rodada é o único EM ANDAMENTO (se
+Antes de editar, leia o discovery.md: o I-xx da rodada é o único EM ANDAMENTO (se
 não houver exatamente um, pare e pergunte); o número da rodada vem do Log.
 
-Regras fixas da rodada: mude só o V-xx em andamento; dependência nova, pare e
+Regras fixas da rodada: mude só o I-xx em andamento; dependência nova, pare e
 pergunte; teste existente alterado vai para o Log e é avisado; acréscimo não pedido
 só se exigido pela constituição, e sempre declarado.
 
@@ -580,7 +580,7 @@ Campos extras de uma ferramenta (modelo, gatilho, dica de argumento) estão no a
 | Dia | Foco | Resultado esperado |
 |---|---|---|
 | 1 | Estrutura, constituição, AGENTS.md, harness, skills | Repositório pronto e primeira sessão registrada |
-| 2 a 4 | Rodadas de Discovery ou tarefas de Engineering | V-xx aprovados ou tarefas concluídas com harness verde |
+| 2 a 4 | Rodadas de Discovery ou tarefas de Engineering | I-xx aprovados ou tarefas concluídas com harness verde |
 | 5 | Revisão do método | Respostas para: o AGENTS.md cresceu além do orçamento? Alguma regra deveria virar skill? Quantas sessões em N3? Quanto custou cada rodada? Já é hora de cristalizar? |
 
 ### C5. Checklist "pronto para começar"
@@ -618,8 +618,8 @@ Campos extras de uma ferramenta (modelo, gatilho, dica de argumento) estão no a
 | Confiar em ferramentas de varredura com acentos no Windows | Segredo em arquivo com acento pode passar sem ser detectado | Forçar UTF-8 no harness e provar cada checagem com um caso plantado |
 | Usar um modo da ferramenta que ignora as permissões | Todas as proteções do projeto deixam de valer | Modos assim são proibidos (constituição, Art. IV) |
 | Negar só `rm` para impedir o agente de apagar | No Windows, `del`, `erase`, `rd`, `rmdir` e `Remove-Item` continuam livres | Negue todos e prove com sonda num alvo inexistente, em sessão nova |
-| Marcar o V-xx APROVADO ao aceitar o escopo | Aprovação do resultado vira formalidade | EM ANDAMENTO no início; APROVADO só pela skill `aprovar`, no fim |
-| Pedir o protótipo do V-xx "já preparado" para os próximos | Escopo cresce sem ninguém decidir | Escopo negativo no pedido: os PROPOSTOS não entram |
+| Marcar o I-xx APROVADO ao aceitar o escopo | Aprovação do resultado vira formalidade | EM ANDAMENTO no início; APROVADO só pela skill `aprovar`, no fim |
+| Pedir o protótipo do I-xx "já preparado" para os próximos | Escopo cresce sem ninguém decidir | Escopo negativo no pedido: os PROPOSTOS não entram |
 | Integrar o PR com o registro da spec ou o Estado atual desatualizado | A trilha de auditoria conta uma história falsa | `fechar` (ou a seção 7) por último; checklist do PR todo marcado |
 
 ### C7. Biblioteca de pedidos
@@ -694,40 +694,40 @@ Restrições: até ~80 linhas; só redija, não execute nada ainda.
 Resposta: em até 5 linhas.
 ```
 
-**Discovery: abrir o próximo V-xx (pela skill, N1):** numa branch nova a partir da
+**Discovery: abrir o próximo I-xx (pela skill, N1):** numa branch nova a partir da
 principal atualizada:
 ```
-/abrir V-xx
+/abrir I-xx
 ```
 Confira no `git diff` o status e o Estado atual antes de seguir.
 
-**Discovery: primeiro protótipo de um V-xx (pela skill, N2, em dois disparos):**
+**Discovery: primeiro protótipo de um I-xx (pela skill, N2, em dois disparos):**
 ```
-/prototipo V-xx <decisões: números, regras e o que a tela mostra, numa linha>
+/prototipo I-xx <decisões: números, regras e o que a tela mostra, numa linha>
 ```
-A skill grava as decisões e um plano curto em `specs/<funcionalidade>/planos/<V-xx>.md`
+A skill grava as decisões e um plano curto em `specs/<funcionalidade>/planos/<I-xx>.md`
 e para. Leia o plano com cuidado: é ali que aparecem as ambiguidades (no projeto de
 referência, a definição de drawdown estava errada no plano e foi corrigida com um
 caso de teste calculado à mão). Ajuste o arquivo e escreva nele
 `Plano: APROVADO - <nome>, <data>`. Depois:
 ```
-/prototipo V-xx executar
+/prototipo I-xx executar
 ```
 
 **Primeiro protótipo sem a skill** (ferramenta sem skills ou sem troca de modelo;
 pedido avulso, troque o modelo para o N2 antes):
 ```
-Objetivo: criar o protótipo inicial do V-xx (Discovery; CATALYST.md 3.1).
-Escopo: SÓ o V-xx, que está EM ANDAMENTO no discovery.md. Os PROPOSTOS
+Objetivo: criar o protótipo inicial do I-xx (Discovery; CATALYST.md 3.1).
+Escopo: SÓ o I-xx, que está EM ANDAMENTO no discovery.md. Os PROPOSTOS
 não entram, nem ficam "preparados" (<o que seria deles>).
-Leia AGENTS.md, a linha do V-xx no discovery.md e os artigos da
+Leia AGENTS.md, a linha do I-xx no discovery.md e os artigos da
 constituição que tocam a tela e os dados.
 O que o protótipo faz (decidido): <números e regras que você decidiu>.
 Lógica separada da tela.
 Passo 1, plano: antes de escrever código, proponha em até 10 linhas os
 arquivos, a abordagem e os testes. Aguarde meu "ok".
 Passo 2, depois do ok: testes antes da lógica, depois o código, o harness
-e 1 linha no Log de rodadas (R-00, V-xx, "protótipo inicial", arquivos).
+e 1 linha no Log de rodadas (R-00, I-xx, "protótipo inicial", arquivos).
 Restrições: nada no código de produção; nenhuma dependência nova; no
 discovery.md, só a linha do Log; não faça commit.
 Resposta do passo 2: em até 10 linhas, arquivos, harness e o comando
@@ -741,13 +741,13 @@ para abrir o protótipo.
 2. <atual> -> <esperado>
 ```
 Escreva o atual como você o vê na tela e os nomes exatamente como aparecem. Não
-precisa dizer o V-xx nem repetir as regras: a skill cuida disso.
+precisa dizer o I-xx nem repetir as regras: a skill cuida disso.
 
 **Discovery: aceitar o resultado (pela skill) e fechar:**
 ```
-/aprovar V-xx
+/aprovar I-xx
 ```
-Depois `/fechar`, confira no `git diff` se o Estado atual e a tabela Decisões V-xx
+Depois `/fechar`, confira no `git diff` se o Estado atual e a tabela Iterações (I-xx)
 dizem a mesma coisa, e só então grave.
 
 **Spec leve de operação (pela skill, N2):** tudo na mesma linha do comando, porque a
@@ -770,7 +770,7 @@ alvos inexistentes, antes de concluir.
 ## Parte D: Glossário do letramento
 
 Termos gerais sobre agentes. Os termos da metodologia (Discovery, Engineering,
-V-xx, rodada, cristalização etc.) estão na seção 11 do `CATALYST.md`.
+I-xx, rodada, cristalização etc.) estão na seção 11 do `CATALYST.md`.
 
 | Termo | Definição |
 |---|---|
