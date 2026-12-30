@@ -225,9 +225,11 @@ um:
   agente, mas passa por um plano curto aprovado antes do código (P2, P10). A lógica
   fica separada da tela, para ser testada sem abrir o protótipo. Pela skill
   `prototipo` (3.3), em dois disparos: no primeiro, ela grava as decisões do humano e
-  o plano em `specs/<funcionalidade>/planos/<I-xx>.md` e para; o humano revisa e
-  escreve no arquivo a linha `Plano: APROVADO - <nome>, <data>`; no segundo
-  (`executar`), ela exige essa linha antes de escrever código.
+  o plano em `specs/<funcionalidade>/planos/<I-xx>.md`, com o mesmo cabeçalho da spec
+  leve (`> Status: RASCUNHO | Aprovação: pendente | Origem: ...`), e para; o humano
+  revisa e aprova no cabeçalho (`Status: APROVADO | Aprovação: <nome>, <data>`); no
+  segundo disparo (`executar`), ela exige esse Status antes de escrever código e, ao
+  entregar o protótipo, muda para CONCLUÍDO.
 
 **Documentação em dois tempos:**
 - Durante a rodada: só código + teste de regressão + 1 linha no Log de rodadas.
@@ -456,7 +458,8 @@ limites, pare e promova a spec leve a spec completa.
 **Como executar:**
 1. **Redigir** (`spec-leve`): o agente cria o arquivo com Status RASCUNHO (N3 se mexe
    em regra; N2 se é mudança de operação) e para. Não edita código.
-2. **Aprovar** (humano): lê, ajusta e aprova. O Status passa a APROVADA, com nome e data.
+2. **Aprovar** (humano): lê, ajusta e aprova. O Status passa a APROVADA, com nome e data
+   (datas sempre no formato AAAA-MM-DD, em todos os cabeçalhos).
 3. **Executar** (`implementar <arquivo>`): em N2, o agente cumpre as tarefas na ordem,
    escrevendo primeiro o teste que falha, e marca cada uma como feita.
 4. **Verificar** (no fim do `implementar`): harness verde, `verificar-guardrails` e

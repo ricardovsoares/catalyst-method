@@ -709,8 +709,8 @@ Confira no `git diff` o status e o Estado atual antes de seguir.
 A skill grava as decisões e um plano curto em `specs/<funcionalidade>/planos/<I-xx>.md`
 e para. Leia o plano com cuidado: é ali que aparecem as ambiguidades (no projeto de
 referência, a definição de drawdown estava errada no plano e foi corrigida com um
-caso de teste calculado à mão). Ajuste o arquivo e escreva nele
-`Plano: APROVADO - <nome>, <data>`. Depois:
+caso de teste calculado à mão). Ajuste o arquivo e aprove no cabeçalho, como numa
+spec leve: `> Status: APROVADO | Aprovação: <nome>, AAAA-MM-DD | Origem: ...`. Depois:
 ```
 /prototipo I-xx executar
 ```
@@ -775,7 +775,7 @@ referência.
 | Skill | Modo | Nível | Use quando | Exemplo | Depois dela |
 |---|---|---|---|---|---|
 | `/abrir` | Discovery | N1 | Você decidiu começar a próxima iteração, numa branch nova | `/abrir I-02` | `/prototipo` |
-| `/prototipo` | Discovery | N2 | A iteração acabou de ser aberta e ainda não tem protótipo | `/prototipo I-02 compra no 1º pregão com 10.000, sem custos; duas curvas no gráfico` | Você aprova o plano no arquivo; depois `/prototipo I-02 executar` |
+| `/prototipo` | Discovery | N2 | A iteração acabou de ser aberta e ainda não tem protótipo | `/prototipo I-02 compra no 1º pregão com 10.000, sem custos; duas curvas no gráfico` | Você aprova no cabeçalho do plano (Status APROVADO); depois `/prototipo I-02 executar` |
 | `/ajuste` | Discovery | N1 | Você olhou o protótipo e tem de 3 a 10 itens para mudar | `/ajuste` + `1. eixos em inglês -> eixos em português` | Mais rodadas, ou `/aprovar` |
 | `/aprovar` | Discovery | N2 | O resultado da iteração está como você quer | `/aprovar I-02` | `/fechar` |
 | `/spec-leve` | Engineering | N2 | Mudança pequena ou de operação (skill, permissão, harness, documentos) | `/spec-leve Mudança de operação "skill abrir", em specs/ops/skill-abrir/spec.md. Decisões: ...` | Você aprova no arquivo; depois `/implementar` |
